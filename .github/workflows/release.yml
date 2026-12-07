@@ -31,7 +31,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force dist/KlangBrett | Out-Null
-          Copy-Item publish/KlangBrett.exe, LIESMICH.md, ANLEITUNG.md dist/KlangBrett/
+          Copy-Item publish/KlangBrett.exe, LIESMICH.md, ANLEITUNG.md, tools/update.ps1, tools/Update-installieren.cmd dist/KlangBrett/
           Compress-Archive -Path dist/KlangBrett -DestinationPath KlangBrett-Windows.zip
 
       - name: Release veröffentlichen
