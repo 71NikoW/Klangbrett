@@ -45,6 +45,7 @@ Win+R → `mmsys.cpl` → Reiter **Aufnahme** → Rechtsklick auf **CABLE Output
 - Dateien/Ordner ins Fenster ziehen, oder **+ Hinzufügen** / Datei → Ordner hinzufügen
 - **🔗 Link**: YouTube-Video, Spotify-Song (wird auf YouTube gesucht) – beim ersten Mal yt-dlp herunterladen lassen
 - **Playlists**: YouTube-Playlist oder Spotify-Playlist/-Album in 🔗 Link einfügen → alle Songs landen in einer neuen Kategorie mit dem Playlist-Namen (Spotify-Playlist muss öffentlich sein)
+- **🎬 Konvertieren** (Strg+K): Video (z. B. mp4) reinziehen → Format wählen (MP3 320 empfohlen) → **Umwandeln**. Die Audiodatei landet neben dem Video und direkt im Board. mkv/webm-Videos, die du ins Hauptfenster ziehst, öffnen automatisch den Konverter.
 - **● Aufnehmen**: nimmt auf, was dein PC gerade abspielt; danach mit **✂ Bearbeiten** zuschneiden
 - Links **Kategorien** anlegen; Sounds per Ziehen oder Rechtsklick → „In Kategorie verschieben“
 

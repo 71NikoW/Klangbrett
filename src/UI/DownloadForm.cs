@@ -8,7 +8,7 @@ namespace KlangBrett.UI;
 /// <summary>Importiert Audio von YouTube & Co. über yt-dlp (beste verfügbare Tonspur, ohne Umwandlung).</summary>
 internal sealed class DownloadForm : Form
 {
-    private static readonly string ToolsDir = Path.Combine(AppConfig.ConfigDir, "tools");
+    private static readonly string ToolsDir = Tools.Dir;
     private static readonly string YtDlpPath = Path.Combine(ToolsDir, "yt-dlp.exe");
     private const string YtDlpUrl = "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp.exe";
 
@@ -158,21 +158,7 @@ internal sealed class DownloadForm : Form
         }
     }
 
-    private static string? FindFfmpeg()
-    {
-        string local = Path.Combine(ToolsDir, "ffmpeg.exe");
-        if (File.Exists(local)) return local;
-        foreach (var dir in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator))
-        {
-            try
-            {
-                var p = Path.Combine(dir.Trim('"'), "ffmpeg.exe");
-                if (File.Exists(p)) return p;
-            }
-            catch { /* ungültiger Pfad */ }
-        }
-        return null;
-    }
+    private static string? FindFfmpeg() => Tools.FindFfmpeg();
 
     // ---------- Download ----------
 

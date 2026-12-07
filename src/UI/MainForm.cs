@@ -103,6 +103,7 @@ internal sealed partial class MainForm : Form
         file.DropDownItems.Add(new ToolStripMenuItem("Sounds hinzufügen…", null, (_, _) => AddFilesDialog()) { ShortcutKeys = Keys.Control | Keys.O });
         file.DropDownItems.Add("Ordner hinzufügen…", null, (_, _) => AddFolderDialog());
         file.DropDownItems.Add(new ToolStripMenuItem("Aus Link importieren (YouTube …)…", null, (_, _) => ShowDownloader()) { ShortcutKeys = Keys.Control | Keys.L });
+        file.DropDownItems.Add(new ToolStripMenuItem("Konvertieren (Video → Audio)…", null, (_, _) => ShowConverter()) { ShortcutKeys = Keys.Control | Keys.K });
         file.DropDownItems.Add(new ToolStripSeparator());
         file.DropDownItems.Add("Aufnahme-Ordner öffnen", null, (_, _) => OpenFolder(cfg.GetRecordFolder()));
         file.DropDownItems.Add("Download-Ordner öffnen", null, (_, _) => OpenFolder(cfg.GetDownloadFolder()));
@@ -150,6 +151,7 @@ internal sealed partial class MainForm : Form
         ts.Items.Add(new ToolStripSeparator());
         B("+ Hinzufügen", "Sounds hinzufügen (oder Dateien ins Fenster ziehen)", AddFilesDialog);
         B("🔗 Link", "Sound aus YouTube-/Web-Link importieren (Strg+L)", ShowDownloader);
+        B("🎬 Konvertieren", "Video (mp4, mkv …) oder Audio in MP3/M4A/WAV/FLAC/Opus umwandeln (Strg+K)", () => ShowConverter());
         B("✖ Entfernen", "Aus der Liste entfernen (Entf)", RemoveSelected);
         ts.Items.Add(new ToolStripSeparator());
         B("⌨ Hotkey", "Hotkey für den Sound festlegen", SetHotkeySelected);
@@ -901,7 +903,12 @@ internal sealed partial class MainForm : Form
 
     private void OnDragDrop(object? sender, DragEventArgs e)
     {
-        if (e.Data?.GetData(DataFormats.FileDrop) is string[] files) AddFiles(files);
+        if (e.Data?.GetData(DataFormats.FileDrop) is not string[] files) return;
+        // Videos, die nicht direkt abspielbar sind (mkv, webm, …), im Konverter öffnen
+        var videos = files.Where(f => File.Exists(f) && !Decoders.IsSupported(f) && Converter.IsInput(f)).ToList();
+        var rest = files.Except(videos).ToList();
+        if (rest.Count > 0) AddFiles(rest);
+        if (videos.Count > 0) BeginInvoke(() => ShowConverter(videos));
     }
 
     // ================= Sonstiges =================
@@ -923,6 +930,17 @@ internal sealed partial class MainForm : Form
             dlg.ShowDialog(this);
         }
         if (toEdit != null) OpenEditor(toEdit);
+    }
+
+    private void ShowConverter(IEnumerable<string>? initial = null)
+    {
+        using var dlg = new ConvertForm(paths =>
+        {
+            var added = AddFiles(paths);
+            RefreshList();
+            foreach (ListViewItem i in list.Items) i.Selected = i.Tag is SoundItem s && added.Contains(s);
+        }, initial);
+        dlg.ShowDialog(this);
     }
 
     private void ShowSettings()

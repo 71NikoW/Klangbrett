@@ -29,7 +29,9 @@ Discord: Die Rauschunterdrückung (Krisp) filtert Sounds manchmal weg. Dann auss
   Optional `ffmpeg.exe` in `%APPDATA%\KlangBrett\tools` legen, dann lädt KlangBrett immer die bestmögliche Tonspur (Opus).
   **Playlists als Ordner**: YouTube-Playlist oder Spotify-Playlist/-Album einfügen → eigene Kategorie + eigener Ordner unter `Musik\KlangBrett Downloads`; schon geladene Songs werden beim erneuten Import übersprungen.
   Spotify: Titel und Interpret werden ausgelesen und die Songs auf YouTube gesucht (Spotify selbst ist kopiergeschützt).
-- Formate: aac, flac, m4a, mp3, ogg, opus, wav, wma, aiff
+- **Konverter** (🎬, Strg+K): Videos (mp4, mkv, webm, mov, avi …) oder Audiodateien → MP3 320/192, M4A, WAV, FLAC, Opus; mehrere Dateien auf einmal, Ergebnis landet direkt im Board.
+  Ohne ffmpeg gehen MP3/M4A/WAV (über Windows); für FLAC/Opus und mkv/webm bietet KlangBrett ffmpeg zum Download an (~150 MB, einmalig).
+- Formate: aac, flac, m4a, mp3, ogg, opus, wav, wma, aiff, mp4
 - Dateien per Drag & Drop hinzufügen, Suche (Strg+F), Umbenennen (F2), Minimieren in den Tray
 
 ## Updates
