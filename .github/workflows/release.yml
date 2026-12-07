@@ -5,6 +5,8 @@ name: Release
 on:
   push:
     tags: ['v*']
+  release:
+    types: [published]   # Release über die GitHub-Webseite erstellt → EXE wird nachgebaut und angehängt
 
 permissions:
   contents: write
