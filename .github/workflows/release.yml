@@ -1,0 +1,42 @@
+name: Release
+
+# Neue Version veröffentlichen: Tag "v1.2.3" pushen → EXE wird auf Windows gebaut
+# und als GitHub-Release veröffentlicht. KlangBrett findet sie über "Nach Updates suchen".
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Bauen (Version aus Tag)
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          dotnet publish src/KlangBrett.csproj -c Release -o publish -p:Version=$v
+
+      - name: ZIP erstellen
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist/KlangBrett | Out-Null
+          Copy-Item publish/KlangBrett.exe, LIESMICH.md, ANLEITUNG.md dist/KlangBrett/
+          Compress-Archive -Path dist/KlangBrett -DestinationPath KlangBrett-Windows.zip
+
+      - name: Release veröffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          name: KlangBrett ${{ github.ref_name }}
+          body_path: release-notes.md
+          files: |
+            publish/KlangBrett.exe
+            KlangBrett-Windows.zip
